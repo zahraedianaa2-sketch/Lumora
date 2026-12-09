@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Lumora</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f3edff, #e8f2ff);
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(120, 90, 180, 0.15);
+}
+
+.logo {
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #8b68d8;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    text-align: center;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #51416b;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a88be8;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #9b7ae0;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8562cf;
+}
+
+.pesan {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.daftar {
+    text-align: center;
+    margin-top: 22px;
+    color: #777;
+}
+
+a {
+    color: #8b68d8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">Lumora</div>
+    <div class="tagline">Learn • Grow • Shine</div>
+
+    <h2>Selamat Datang!</h2>
+
+    <form id="formLogin">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Masukkan email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" required>
+
+        <button type="submit">Masuk</button>
+
+    </form>
+
+    <div id="pesan" class="pesan"></div>
+
+    <div class="daftar">
+        Belum punya akun?
+        <a href="register.html">Daftar sekarang</a>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("formLogin").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+
+    const akun = JSON.parse(localStorage.getItem("akunLumora")) || [];
+
+    const pengguna = akun.find(function(data) {
+        return data.email.toLowerCase() === email &&
+               data.password === password;
+    });
+
+    const pesan = document.getElementById("pesan");
+
+    if (pengguna) {
+
+        localStorage.setItem("penggunaAktif", JSON.stringify({
+            nama: pengguna.nama,
+            email: pengguna.email,
+            jenjang: pengguna.jenjang,
+            kelas: pengguna.kelas
+        }));
+
+        pesan.style.color = "green";
+        pesan.textContent = "Login berhasil! Mengarahkan ke dashboard...";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 1000);
+
+    } else {
+
+        pesan.style.color = "red";
+        pesan.textContent = "Email atau password salah. Silakan coba lagi.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

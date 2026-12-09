@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Akun Baru - Lumora</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5efff, #eaf3ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(145, 120, 190, 0.15);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo h1 {
+  color: #8b6acb;
+  font-size: 35px;
+}
+
+.logo p {
+  color: #8b91a7;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+h2 {
+  color: #37344a;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #8b91a7;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #514d65;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e4dff0;
+  border-radius: 12px;
+  background: white;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: #a68be0;
+  box-shadow: 0 0 0 3px #f0eaff;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #9b7bdb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+button:hover {
+  background: #8665c4;
+}
+
+.login-text {
+  text-align: center;
+  margin-top: 22px;
+  color: #85859a;
+  font-size: 14px;
+}
+
+.login-text a {
+  color: #9271cf;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa5bb;
+  margin-top: 25px;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.error {
+  background: #fff0f0;
+  color: #c34b4b;
+}
+
+.success {
+  background: #eaf8ef;
+  color: #358354;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    <h1>Lumora</h1>
+    <p>Learn • Grow • Shine</p>
+  </div>
+
+  <h2>Buat Akun Baru ✨</h2>
+  <p class="subtitle">
+    Daftar dan mulai perjalanan belajarmu bersama Lumora.
+  </p>
+
+  <div id="message" class="message"></div>
+
+  <form id="registerForm">
+
+    <div class="form-group">
+      <label for="nama">Nama Lengkap</label>
+      <input
+        type="text"
+        id="nama"
+        placeholder="Masukkan nama lengkap"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Aktif</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="contoh@email.com"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="jenjang">Jenjang Pendidikan</label>
+      <select id="jenjang" required>
+        <option value="">Pilih jenjang</option>
+        <option value="SD">Sekolah Dasar (SD)</option>
+        <option value="SMP">Sekolah Menengah Pertama (SMP)</option>
+        <option value="SMA">Sekolah Menengah Atas (SMA)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="kelas">Kelas</label>
+      <select id="kelas" required disabled>
+        <option value="">Pilih jenjang terlebih dahulu</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Buat password minimal 6 karakter"
+        minlength="6"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="konfirmasi">Konfirmasi Password</label>
+      <input
+        type="password"
+        id="konfirmasi"
+        placeholder="Ulangi password"
+        required
+      >
+    </div>
+
+    <button type="submit">
+      Buat Akun
+    </button>
+
+  </form>
+
+  <p class="login-text">
+    Sudah punya akun?
+    <a href="login.html">Masuk</a>
+  </p>
+
+  <div class="footer">
+    Lumora © 2027 | Belajar, berkembang, dan bersinar
+  </div>
+
+</div>
+
+<script>
+
+const jenjang = document.getElementById("jenjang");
+const kelas = document.getElementById("kelas");
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+// Daftar kelas berdasarkan jenjang
+jenjang.addEventListener("change", function() {
+
+  kelas.innerHTML = "";
+
+  let daftarKelas = [];
+
+  if (jenjang.value === "SD") {
+    daftarKelas = ["1", "2", "3", "4", "5", "6"];
+  }
+
+  else if (jenjang.value === "SMP") {
+    daftarKelas = ["7", "8", "9"];
+  }
+
+  else if (jenjang.value === "SMA") {
+    daftarKelas = ["10", "11", "12"];
+  }
+
+  if (daftarKelas.length > 0) {
+
+    kelas.disabled = false;
+
+    kelas.innerHTML =
+      '<option value="">Pilih kelas</option>';
+
+    daftarKelas.forEach(nomor => {
+
+      kelas.innerHTML +=
+        `<option value="${nomor}">Kelas ${nomor}</option>`;
+
+    });
+
+  } else {
+
+    kelas.disabled = true;
+
+    kelas.innerHTML =
+      '<option value="">Pilih jenjang terlebih dahulu</option>';
+
+  }
+
+});
+
+// Proses pendaftaran akun
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const tingkat = jenjang.value;
+  const nomorKelas = kelas.value;
+  const password = document.getElementById("password").value;
+  const konfirmasi = document.getElementById("konfirmasi").value;
+
+  // Validasi password
+  if (password.length < 6) {
+    tampilPesan("Password minimal 6 karakter.", "error");
+    return;
+  }
+
+  // Validasi konfirmasi password
+  if (password !== konfirmasi) {
+    tampilPesan("Password dan konfirmasi password tidak sama.", "error");
+    return;
+  }
+
+  // Ambil akun yang tersimpan
+  let akun = JSON.parse(localStorage.getItem("akunLumora")) || [];
+
+  // Cek email yang sudah digunakan
+  const emailTerdaftar = akun.some(
+    pengguna => pengguna.email === email
+  );
+
+  if (emailTerdaftar) {
+    tampilPesan("Email sudah terdaftar. Silakan gunakan email lain.", "error");
+    return;
+  }
+
+  // Membuat data akun baru
+  const akunBaru = {
+    nama: nama,
+    email: email,
+    jenjang: tingkat,
+    kelas: nomorKelas,
+    password: password
+  };
+
+  // Simpan akun
+  akun.push(akunBaru);
+
+  localStorage.setItem("akunLumora", JSON.stringify(akun));
+
+  tampilPesan("Akun berhasil dibuat! Mengarahkan ke halaman Login...", "success");
+
+  // Kembali ke halaman login
+  setTimeout(function() {
+    window.location.href = "login.html";
+  }, 1500);
+
+});
+
+// Fungsi pesan
+function tampilPesan(teks, jenis) {
+
+  message.style.display = "block";
+  message.className = "message " + jenis;
+  message.textContent = teks;
+
+}
+
+</script>
+
+</body>
+</html>

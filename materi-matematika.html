@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Matematika - Lumora</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f7f5ff;
+  color: #37344a;
+}
+
+.navbar {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 15px rgba(120,100,160,.08);
+}
+
+.logo {
+  color: #9270d0;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.back {
+  text-decoration: none;
+  color: #8665c4;
+  background: #eee7ff;
+  padding: 10px 17px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+.header {
+  background: linear-gradient(135deg,#c9b3f3,#a9c9f8);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  line-height: 1.7;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #88859b;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.topic-card {
+  background: white;
+  border-radius: 18px;
+  padding: 23px;
+  border: 2px solid transparent;
+  box-shadow: 0 5px 18px rgba(130,110,180,.05);
+}
+
+.topic-card:hover {
+  border-color: #b99de9;
+  transform: translateY(-3px);
+}
+
+.topic-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.topic-card h3 {
+  margin-bottom: 10px;
+}
+
+.topic-card p {
+  color: #88859b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topic-card button,
+.action-button {
+  background: #9b7bdb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+.topic-card button {
+  width: 100%;
+}
+
+.topic-card button:hover,
+.action-button:hover {
+  background: #8665c4;
+}
+
+.lesson {
+  display: none;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-top: 30px;
+  box-shadow: 0 5px 18px rgba(130,110,180,.06);
+}
+
+.lesson h2 {
+  color: #7959b5;
+  margin-bottom: 15px;
+}
+
+.lesson h3 {
+  margin: 23px 0 12px;
+}
+
+.lesson p {
+  line-height: 1.8;
+  color: #666477;
+  margin-bottom: 12px;
+}
+
+.material-box {
+  background: #f5f0ff;
+  border-left: 5px solid #9b7bdb;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+  line-height: 1.8;
+}
+
+.example-box {
+  background: #edf5ff;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+  line-height: 1.8;
+}
+
+.quiz {
+  background: #faf8ff;
+  padding: 22px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.question {
+  margin: 20px 0;
+}
+
+.question p {
+  font-weight: bold;
+  color: #37344a;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  background: white;
+  border: 1px solid #e3dcf1;
+  border-radius: 9px;
+  margin-top: 9px;
+  color: #514866;
+}
+
+.option:hover {
+  background: #eee7ff;
+}
+
+.option.selected {
+  background: #eee7ff;
+  border: 2px solid #9b7bdb;
+}
+
+.result {
+  display: none;
+  padding: 20px;
+  margin-top: 20px;
+  background: #e9f8ef;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+.back-lesson {
+  margin-top: 25px;
+  background: #eee7ff;
+  color: #7959b5;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  color: #aaa5bb;
+  padding: 30px;
+}
+
+@media(max-width:768px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 25px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .navbar {
+    padding: 17px 5%;
+  }
+
+  .lesson {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">Lumora ✨</div>
+  <a href="dashboard.html" class="back">← Dashboard</a>
+</nav>
+
+<div class="container">
+
+  <section class="header">
+    <h1>📚 Belajar Matematika</h1>
+    <p id="infoKelas">Selamat datang di ruang belajar Lumora!</p>
+    <p style="margin-top:15px">
+      Learn • Grow • Shine — Belajar dengan menyenangkan.
+    </p>
+  </section>
+
+  <section id="daftarMateri">
+
+    <div class="section-title">
+      <h2>Materi Pembelajaran 📖</h2>
+      <p>Pilih materi yang ingin kamu pelajari.</p>
+    </div>
+
+    <div class="topic-grid" id="daftarTopik"></div>
+
+  </section>
+
+  <section class="lesson" id="halamanMateri">
+
+    <h2 id="judulMateri"></h2>
+
+    <div class="material-box">
+      <h3>📖 Penjelasan Materi</h3>
+      <p id="isiMateri"></p>
+    </div>
+
+    <div class="example-box">
+      <h3>💡 Contoh Soal</h3>
+      <p id="contohSoal"></p>
+      <p id="pembahasan"></p>
+    </div>
+
+    <div class="quiz">
+      <h3>✏️ Latihan Soal</h3>
+      <p>Jawablah pertanyaan berikut dengan benar!</p>
+
+      <div id="daftarSoal"></div>
+
+      <button class="action-button" onclick="periksaJawaban()">
+        Periksa Jawaban
+      </button>
+
+      <div class="result" id="hasil"></div>
+    </div>
+
+    <button class="back-lesson" onclick="kembaliMateri()">
+      ← Kembali ke Daftar Materi
+    </button>
+
+  </section>
+
+</div>
+
+<div class="footer">
+  Lumora © 2027 | Learn • Grow • Shine
+</div>
+
+<script>
+
+// DATA MATERI KELAS 1-6
+
+const materi = {
+
+1: [
+{
+judul:"Mengenal Bilangan",
+icon:"🔢",
+deskripsi:"Mengenal angka dan menghitung benda.",
+isi:"Bilangan merupakan simbol yang digunakan untuk menyatakan jumlah. Kita dapat mengenal bilangan melalui benda-benda di sekitar. Contohnya, satu pensil, dua buku, dan tiga penghapus.",
+contoh:"Ada 3 apel. Kemudian ibu memberikan 2 apel lagi. Berapa jumlah apel sekarang?",
+bahas:"Jawaban: 3 + 2 = 5 apel.",
+soal:[
+["1 + 2 = ...",["2","3","4"],1],
+["4 + 1 = ...",["4","5","6"],1],
+["5 - 2 = ...",["2","3","4"],1]
+]
+},
+{
+judul:"Penjumlahan",
+icon:"➕",
+deskripsi:"Belajar menjumlahkan bilangan sederhana.",
+isi:"Penjumlahan adalah kegiatan menggabungkan dua kelompok benda atau lebih. Simbol penjumlahan adalah tanda tambah (+).",
+contoh:"2 + 3 = ...",
+bahas:"2 + 3 = 5. Jadi, hasil penjumlahannya adalah 5.",
+soal:[
+["3 + 4 = ...",["6","7","8"],1],
+["5 + 2 = ...",["6","7","8"],1],
+["6 + 3 = ...",["8","9","10"],1]
+]
+},
+{
+judul:"Pengurangan",
+icon:"➖",
+deskripsi:"Belajar mengurangi jumlah benda.",
+isi:"Pengurangan merupakan kegiatan mengambil sebagian dari jumlah benda yang tersedia. Simbol pengurangan adalah minus (-).",
+contoh:"Ada 5 permen. Dimakan 2 permen. Berapa sisanya?",
+bahas:"5 - 2 = 3. Jadi, tersisa 3 permen.",
+soal:[
+["5 - 3 = ...",["1","2","3"],1],
+["8 - 4 = ...",["3","4","5"],1],
+["9 - 5 = ...",["3","4","5"],1]
+]
+}
+],
+
+2: [
+{
+judul:"Nilai Tempat",
+icon:"🔢",
+deskripsi:"Mengenal satuan dan puluhan.",
+isi:"Nilai tempat menunjukkan posisi suatu angka dalam bilangan. Angka dapat menempati posisi satuan, puluhan, dan ratusan.",
+contoh:"Bilangan 35 terdiri dari berapa puluhan dan satuan?",
+bahas:"35 terdiri dari 3 puluhan dan 5 satuan.",
+soal:[
+["Angka 4 pada bilangan 42 menempati ...",["Satuan","Puluhan","Ratusan"],1],
+["25 terdiri dari ...",["2 puluhan 5 satuan","5 puluhan 2 satuan","2 satuan 5 ratusan"],0],
+["Nilai angka 7 pada 73 adalah ...",["3","7","70"],2]
+]
+},
+{
+judul:"Penjumlahan dan Pengurangan",
+icon:"➕",
+deskripsi:"Menghitung bilangan dua angka.",
+isi:"Penjumlahan digunakan untuk menggabungkan jumlah. Pengurangan digunakan untuk mencari selisih atau sisa suatu bilangan.",
+contoh:"25 + 13 = ...",
+bahas:"25 + 13 = 38.",
+soal:[
+["12 + 15 = ...",["25","27","29"],1],
+["35 - 12 = ...",["23","24","25"],0],
+["20 + 18 = ...",["36","38","40"],1]
+]
+},
+{
+judul:"Perkalian Dasar",
+icon:"✖️",
+deskripsi:"Mengenal perkalian sebagai penjumlahan berulang.",
+isi:"Perkalian merupakan penjumlahan berulang dari bilangan yang sama. Contohnya, 3 × 2 berarti 2 + 2 + 2.",
+contoh:"4 × 3 = ...",
+bahas:"4 × 3 = 3 + 3 + 3 + 3 = 12.",
+soal:[
+["2 × 3 = ...",["5","6","7"],1],
+["4 × 2 = ...",["6","8","10"],1],
+["5 × 3 = ...",["10","15","20"],1]
+]
+}
+],
+
+3: [
+{
+judul:"Perkalian",
+icon:"✖️",
+deskripsi:"Menghitung perkalian bilangan.",
+isi:"Perkalian adalah operasi hitung untuk menentukan hasil penjumlahan berulang. Perkalian membantu menyelesaikan masalah sehari-hari.",
+contoh:"6 × 4 = ...",
+bahas:"6 × 4 = 24.",
+soal:[
+["7 × 3 = ...",["20","21","24"],1],
+["8 × 4 = ...",["30","32","34"],1],
+["9 × 5 = ...",["40","45","50"],1]
+]
+},
+{
+judul:"Pembagian",
+icon:"➗",
+deskripsi:"Membagi bilangan menjadi bagian sama banyak.",
+isi:"Pembagian merupakan operasi hitung untuk membagi suatu jumlah menjadi beberapa kelompok yang sama banyak.",
+contoh:"20 : 4 = ...",
+bahas:"20 : 4 = 5.",
+soal:[
+["12 : 3 = ...",["3","4","5"],1],
+["30 : 5 = ...",["5","6","7"],1],
+["24 : 4 = ...",["4","5","6"],2]
+]
+},
+{
+judul:"Pecahan Sederhana",
+icon:"🍕",
+deskripsi:"Mengenal bagian dari suatu keseluruhan.",
+isi:"Pecahan adalah bilangan yang menyatakan bagian dari keseluruhan. Contohnya 1/2 berarti satu dari dua bagian yang sama besar.",
+contoh:"Sebuah kue dibagi menjadi 4 bagian sama besar. Satu bagian disebut ...",
+bahas:"Satu bagian dari empat bagian ditulis 1/4.",
+soal:[
+["Setengah ditulis ...",["1/2","1/3","1/4"],0],
+["Seperempat ditulis ...",["1/2","1/3","1/4"],2],
+["1/2 dibaca ...",["Sepertiga","Setengah","Seperempat"],1]
+]
+}
+],
+
+4: [
+{
+judul:"Bilangan Besar",
+icon:"🔢",
+deskripsi:"Mengenal bilangan ribuan dan nilai tempat.",
+isi:"Bilangan besar memiliki nilai tempat satuan, puluhan, ratusan, ribuan, dan seterusnya.",
+contoh:"Bilangan 4.325 memiliki berapa ribuan?",
+bahas:"Angka 4 menempati nilai tempat ribuan.",
+soal:[
+["Angka 5 pada 5.321 bernilai ...",["5","50","5.000"],2],
+["3.000 + 200 + 40 + 5 = ...",["3.245","3.425","3.524"],0],
+["Nilai angka 7 pada 7.250 adalah ...",["70","700","7.000"],2]
+]
+},
+{
+judul:"Pecahan",
+icon:"🍕",
+deskripsi:"Memahami pecahan dan perbandingan sederhana.",
+isi:"Pecahan menyatakan bagian dari suatu keseluruhan. Pecahan memiliki pembilang dan penyebut.",
+contoh:"Manakah yang lebih besar, 1/2 atau 1/4?",
+bahas:"1/2 lebih besar daripada 1/4.",
+soal:[
+["Pembilang pada 3/5 adalah ...",["3","5","8"],0],
+["Penyebut pada 2/7 adalah ...",["2","7","9"],1],
+["Pecahan yang lebih besar adalah ...",["1/2","1/4","Sama"],0]
+]
+},
+{
+judul:"Keliling dan Luas",
+icon:"📐",
+deskripsi:"Menghitung keliling dan luas bangun datar.",
+isi:"Keliling adalah jumlah seluruh panjang sisi bangun datar. Luas adalah ukuran daerah yang dibatasi oleh bangun datar.",
+contoh:"Persegi memiliki sisi 5 cm. Berapa kelilingnya?",
+bahas:"Keliling = 4 × sisi = 4 × 5 = 20 cm.",
+soal:[
+["Keliling persegi sisi 4 cm adalah ...",["12 cm","16 cm","20 cm"],1],
+["Luas persegi sisi 5 cm adalah ...",["10 cm²","20 cm²","25 cm²"],2],
+["Rumus luas persegi adalah ...",["s × s","4 × s","p + l"],0]
+]
+}
+],
+
+5: [
+{
+judul:"Operasi Pecahan",
+icon:"🍕",
+deskripsi:"Belajar penjumlahan dan pengurangan pecahan.",
+isi:"Penjumlahan dan pengurangan pecahan dapat dilakukan jika penyebutnya sama. Jika berbeda, penyebut perlu disamakan terlebih dahulu.",
+contoh:"1/4 + 2/4 = ...",
+bahas:"Pembilang dijumlahkan, penyebut tetap. Hasilnya 3/4.",
+soal:[
+["1/5 + 2/5 = ...",["2/5","3/5","4/5"],1],
+["3/8 - 1/8 = ...",["1/8","2/8","3/8"],1],
+["2/6 + 3/6 = ...",["4/6","5/6","6/6"],1]
+]
+},
+{
+judul:"Bangun Datar",
+icon:"📐",
+deskripsi:"Mengenal sifat bangun datar.",
+isi:"Bangun datar adalah bentuk dua dimensi yang memiliki panjang dan lebar. Contohnya persegi, persegi panjang, segitiga, dan lingkaran.",
+contoh:"Bangun datar yang memiliki tiga sisi adalah ...",
+bahas:"Jawabannya adalah segitiga.",
+soal:[
+["Bangun yang memiliki 4 sisi sama panjang adalah ...",["Persegi","Segitiga","Lingkaran"],0],
+["Bangun yang memiliki 3 sisi adalah ...",["Persegi","Segitiga","Persegi panjang"],1],
+["Jumlah sudut persegi adalah ...",["2","3","4"],2]
+]
+},
+{
+judul:"Volume Kubus dan Balok",
+icon:"📦",
+deskripsi:"Menghitung volume bangun ruang.",
+isi:"Volume adalah ukuran ruang yang ditempati oleh suatu bangun ruang. Volume kubus dihitung dengan sisi × sisi × sisi.",
+contoh:"Kubus memiliki sisi 3 cm. Berapa volumenya?",
+bahas:"Volume = 3 × 3 × 3 = 27 cm³.",
+soal:[
+["Volume kubus sisi 2 cm adalah ...",["4 cm³","6 cm³","8 cm³"],2],
+["Rumus volume balok adalah ...",["p × l × t","p + l + t","2 × p"],0],
+["Volume kubus sisi 4 cm adalah ...",["16 cm³","32 cm³","64 cm³"],2]
+]
+}
+],
+
+6: [
+{
+judul:"Bilangan Bulat",
+icon:"🔢",
+deskripsi:"Mengenal bilangan positif dan negatif.",
+isi:"Bilangan bulat terdiri dari bilangan bulat positif, bilangan nol, dan bilangan bulat negatif.",
+contoh:"Manakah yang lebih besar, -2 atau 3?",
+bahas:"3 lebih besar daripada -2.",
+soal:[
+["Bilangan yang lebih kecil adalah ...",["-5","2","4"],0],
+["Hasil 5 + (-2) adalah ...",["2","3","4"],1],
+["Bilangan setelah -1 adalah ...",["-2","0","1"],1]
+]
+},
+{
+judul:"Perbandingan",
+icon:"⚖️",
+deskripsi:"Memahami rasio dan perbandingan.",
+isi:"Perbandingan atau rasio digunakan untuk membandingkan dua jumlah atau lebih.",
+contoh:"Ada 2 apel dan 4 jeruk. Berapa perbandingan apel dan jeruk?",
+bahas:"Perbandingan apel dan jeruk adalah 2 : 4 atau disederhanakan menjadi 1 : 2.",
+soal:[
+["Perbandingan 2 : 4 disederhanakan menjadi ...",["1 : 2","2 : 1","1 : 4"],0],
+["Perbandingan 3 : 6 disederhanakan menjadi ...",["3 : 2","1 : 2","2 : 3"],1],
+["Rasio 4 : 8 setara dengan ...",["1 : 2","2 : 1","4 : 2"],0]
+]
+},
+{
+judul:"Bangun Ruang",
+icon:"📦",
+deskripsi:"Mempelajari volume dan sifat bangun ruang.",
+isi:"Bangun ruang merupakan bangun tiga dimensi yang memiliki panjang, lebar, dan tinggi. Contohnya kubus, balok, prisma, dan tabung.",
+contoh:"Balok memiliki panjang 5 cm, lebar 3 cm, dan tinggi 2 cm. Berapa volumenya?",
+bahas:"Volume = 5 × 3 × 2 = 30 cm³.",
+soal:[
+["Volume balok 4 × 3 × 2 adalah ...",["12 cm³","24 cm³","30 cm³"],1],
+["Bangun ruang yang memiliki 6 sisi persegi sama besar adalah ...",["Kubus","Tabung","Kerucut"],0],
+["Rumus volume kubus adalah ...",["s × s × s","p × l","2 × s"],0]
+]
+}
+]
+
+};
+
+// MEMBACA KELAS DARI DASHBOARD
+
+const parameter = new URLSearchParams(window.location.search);
+const kelas = Number(parameter.get("kelas")) || 1;
+
+document.getElementById("infoKelas").innerText =
+"Materi Matematika Sekolah Dasar - Kelas " + kelas;
+
+// MENAMPILKAN DAFTAR TOPIK
+
+function tampilkanTopik() {
+
+  const tempat = document.getElementById("daftarTopik");
+
+  tempat.innerHTML = "";
+
+  materi[kelas].forEach((item,index) => {
+
+    tempat.innerHTML += `
+      <div class="topic-card">
+
+        <div class="topic-icon">${item.icon}</div>
+
+        <h3>${item.judul}</h3>
+
+        <p>${item.deskripsi}</p>
+
+        <button onclick="bukaPelajaran(${index})">
+          Mulai Belajar
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+// MEMBUKA PELAJARAN
+
+let soalAktif = [];
+
+function bukaPelajaran(index) {
+
+  const item = materi[kelas][index];
+
+  document.getElementById("judulMateri").innerText =
+    item.icon + " " + item.judul;
+
+  document.getElementById("isiMateri").innerText =
+    item.isi;
+
+  document.getElementById("contohSoal").innerText =
+    item.contoh;
+
+  document.getElementById("pembahasan").innerText =
+    item.bahas;
+
+  soalAktif = item.soal;
+
+  const tempat = document.getElementById("daftarSoal");
+
+  tempat.innerHTML = "";
+
+  document.getElementById("hasil").style.display = "none";
+
+  soalAktif.forEach((soal,indexSoal) => {
+
+    let pilihan = "";
+
+    soal[1].forEach((opsi,indexOpsi) => {
+
+      pilihan += `
+        <button class="option"
+          data-question="${indexSoal}"
+          data-option="${indexOpsi}"
+          onclick="pilihJawaban(this)">
+          ${String.fromCharCode(65+indexOpsi)}. ${opsi}
+        </button>
+      `;
+
+    });
+
+    tempat.innerHTML += `
+      <div class="question">
+        <p>${indexSoal+1}. ${soal[0]}</p>
+        ${pilihan}
+      </div>
+    `;
+
+  });
+
+  document.getElementById("daftarMateri").style.display = "none";
+
+  document.getElementById("halamanMateri").style.display = "block";
+
+  document.getElementById("halamanMateri").scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+// MEMILIH JAWABAN
+
+function pilihJawaban(tombol) {
+
+  const nomor = tombol.dataset.question;
+
+  document.querySelectorAll(
+    `.option[data-question="${nomor}"]`
+  ).forEach(btn => btn.classList.remove("selected"));
+
+  tombol.classList.add("selected");
+
+}
+
+// MEMERIKSA JAWABAN
+
+function periksaJawaban() {
+
+  let benar = 0;
+  let terjawab = 0;
+
+  soalAktif.forEach((soal,index) => {
+
+    const pilihan = document.querySelector(
+      `.option.selected[data-question="${index}"]`
+    );
+
+    if(pilihan) {
+
+      terjawab++;
+
+      if(Number(pilihan.dataset.option) === soal[2]) {
+        benar++;
+      }
+
+    }
+
+  });
+
+  if(terjawab < soalAktif.length) {
+
+    alert("Silakan jawab semua pertanyaan terlebih dahulu!");
+
+    return;
+  }
+
+  const nilai = Math.round(
+    (benar / soalAktif.length) * 100
+  );
+
+  const hasil = document.getElementById("hasil");
+
+  hasil.style.display = "block";
+
+  hasil.innerHTML = `
+    <h3>🎉 Hasil Latihan</h3>
+    <p>Jawaban benar: ${benar} dari ${soalAktif.length}</p>
+    <p>Nilai kamu: <strong>${nilai}</strong></p>
+    <p>${
+      nilai >= 80
+      ? "Hebat! Kamu sudah memahami materi ini! 🌟"
+      : "Tetap semangat! Yuk pelajari kembali materinya! 💪"
+    }</p>
+    <button class="action-button" onclick="ulangLatihan()">
+      Ulangi Latihan
+    </button>
+  `;
+
+}
+
+// MENGULANGI LATIHAN
+
+function ulangLatihan() {
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  document.getElementById("hasil").style.display = "none";
+
+}
+
+// KEMBALI KE DAFTAR MATERI
+
+function kembaliMateri() {
+
+  document.getElementById("halamanMateri").style.display = "none";
+
+  document.getElementById("daftarMateri").style.display = "block";
+
+  document.getElementById("daftarMateri").scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+tampilkanTopik();
+
+</script>
+
+</body>
+</html>
